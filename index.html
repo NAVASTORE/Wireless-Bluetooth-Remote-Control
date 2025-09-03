@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireless Bluetooth Remote Control - FASHION.ID</title>
+    <meta name="description" content="Remote kontrol Bluetooth nirkabel premium untuk fotografi dan musik. Kompatibel dengan Android & iOS. Harga spesial Rp195.241">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📷</text></svg>">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Feather Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+    <!-- AnimeJS -->
+    <script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.iife.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#4a4a4a',
+                        tertiary: '#9a9a9a',
+                        light: '#ffffff',
+                        accent: '#c0c0c0'
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom CSS */
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(74,74,74,0.6) 100%);
+        }
+        
+        .price-gradient {
+            background: linear-gradient(90deg, #c0c0c0 0%, #9a9a9a 100%);
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.2em;
+            background-position: 0 88%;
+            transition: background-size 0.25s ease-in;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .social-proof-popup {
+            animation: slideInRight 0.5s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .gallery-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+        
+        /* Carousel */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-slide {
+            min-width: 100%;
+        }
+        
+        /* OrderOnline Form Styling */
+        .ooef {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ooef input, .ooef select, .ooef textarea {
+            font-family: 'Roboto', sans-serif;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .ooef input:focus, .ooef select:focus, .ooef textarea:focus {
+            outline: none;
+            border-color: #c0c0c0;
+            box-shadow: 0 0 0 3px rgba(192, 192, 192, 0.2);
+        }
+        
+        .ooef button {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(90deg, #000000, #4a4a4a);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .ooef button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .ooef {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="font-body bg-light text-primary">
+    <!-- Social Proof Popup -->
+    <div id="socialProofPopup" class="fixed top-5 right-5 z-50 hidden social-proof-popup">
+        <div class="bg-white rounded-lg shadow-xl p-4 border-l-4 border-accent max-w-xs">
+            <div class="flex items-start">
+                <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-blue-500 text-white font-bold" id="customerAvatar">V</div>
+                <div class="ml-3">
+                    <p class="text-sm font-medium text-gray-900" id="customerName">Vina</p>
+                    <p class="text-sm text-gray-500" id="customerLocation">dari Jakarta</p>
+                    <p class="text-xs text-gray-400 mt-1" id="customerTime">5 menit yang lalu</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://ae-pic-a1.aliexpress-media.com/kf/S0e7ca35dad274f08883762568f1fd88eP.jpg_960x960q75.jpg_.avif" alt="Wireless Bluetooth Remote Control" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 z-10 relative">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-4xl md:text-6xl font-heading font-bold text-light mb-6" data-aos="fade-up">
+                    Wireless Bluetooth Remote Control
+                </h1>
+                <p class="text-lg md:text-xl text-light mb-8" data-aos="fade-up" data-aos-delay="100">
+                    Kontrol kamera dan musik Anda dengan mudah dari jarak jauh. Kompatibel dengan semua perangkat Android & iOS.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-10" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-accent text-primary px-4 py-2 rounded-full text-sm font-medium">
+                        <i data-feather="check-circle" class="inline mr-1"></i> Koneksi Cepat & Stabil
+                    </div>
+                    <div class="bg-accent text-primary px-4 py-2 rounded-full text-sm font-medium">
+                        <i data-feather="check-circle" class="inline mr-1"></i> Ringkas & Mudah Dibawa
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 max-w-md mx-auto mb-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-secondary line-through">Rp 398.482</span>
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">51% OFF</span>
+                    </div>
+                    <div class="price-gradient text-3xl font-bold text-center py-3 rounded-lg text-white">
+                        Rp 195.241
+                    </div>
+                </div>
+                
+                <button id="orderButton" class="bg-gradient-to-r from-primary to-secondary text-white font-heading font-bold py-4 px-8 rounded-full text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+                    Pesan Sekarang
+                </button>
+                
+                <div class="mt-8 flex flex-wrap justify-center gap-6 text-light">
+                    <div class="flex items-center">
+                        <i data-feather="truck" class="mr-2"></i>
+                        <span>Gratis Ongkir</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i data-feather="shield" class="mr-2"></i>
+                        <span>Garansi 1 Minggu</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i data-feather="refresh-cw" class="mr-2"></i>
+                        <span>30 Hari Pengembalian</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Gallery -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-heading font-bold text-center mb-12" data-aos="fade-up">Galeri Produk</h2>
+            
+            <div class="flex flex-col items-center space-y-6" data-aos="fade-up">
+                <img src="https://ae01.alicdn.com/kf/Se2a852c47f2246a79bc387def79e7ce7m.jpg?width=790&height=1552&hash=2342" alt="Wireless Remote Control 1" class="gallery-item rounded-lg shadow-md w-full max-w-md">
+                <img src="https://ae01.alicdn.com/kf/S31fe2c02e9964af592638e7199427abb4.jpg?width=790&height=1196&hash=1986" alt="Wireless Remote Control 2" class="gallery-item rounded-lg shadow-md w-full max-w-md">
+                <img src="https://ae01.alicdn.com/kf/S31180e63ca7b4017b8670a70629bf058G.jpg?width=790&height=1315&hash=2105" alt="Wireless Remote Control 3" class="gallery-item rounded-lg shadow-md w-full max-w-md">
+                <img src="https://ae01.alicdn.com/kf/S04f3b40f37d542c7a41d0c633d0a37fd4.jpg?width=790&height=1365&hash=2155" alt="Wireless Remote Control 4" class="gallery-item rounded-lg shadow-md w-full max-w-md">
+                <img src="https://ae01.alicdn.com/kf/Sb423eb1824144cf695ab0f84ae1737f6n.jpg?width=790&height=1562&hash=2352" alt="Wireless Remote Control 5" class="gallery-item rounded-lg shadow-md w-full max-w-md">
+                <img src="https://ae01.alicdn.com/kf/Sbcf0dde70e6c4b838d343701f392d05aU.jpg?width=790&height=1331&hash=2121" alt="Wireless Remote Control 6" class="gallery-item rounded-lg shadow-md w-full max-w-md">
+                <img src="https://ae01.alicdn.com/kf/S6e3e635970d942928803947720d18fbdZ.jpg?width=790&height=1377&hash=2167" alt="Wireless Remote Control 7" class="gallery-item rounded-lg shadow-md w-full max-w-md">
+                <img src="https://ae01.alicdn.com/kf/S2c2dd5dd96454ad3aec4a5b30df364c9o.jpg?width=790&height=1346&hash=2136" alt="Wireless Remote Control 8" class="gallery-item rounded-lg shadow-md w-full max-w-md">
+                <img src="https://ae01.alicdn.com/kf/Sf351f4bab214472daef9c4fe5ee1a1a5H.jpg?width=790&height=1385&hash=2175" alt="Wireless Remote Control 9" class="gallery-item rounded-lg shadow-md w-full max-w-md">
+                <img src="https://ae01.alicdn.com/kf/Sc8170f5041364a8d80f9bb74d8156ab81.jpg?width=790&height=1120&hash=1910" alt="Wireless Remote Control 10" class="gallery-item rounded-lg shadow-md w-full max-w-md">
+                <img src="https://ae01.alicdn.com/kf/S8c1811ddeaa34a72b8eee477efc71d967.jpg?width=790&height=845&hash=1635" alt="Wireless Remote Control 11" class="gallery-item rounded-lg shadow-md w-full max-w-md">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-heading font-bold text-center mb-12" data-aos="fade-up">Fitur Unggulan</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-20 h-20 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-feather="bluetooth" class="text-primary w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-3">Koneksi Bluetooth Stabil</h3>
+                    <p class="text-secondary">Jangkauan hingga 10 meter dengan koneksi yang stabil dan cepat tanpa lag.</p>
+                </div>
+                
+                <div class="text-center p-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-20 h-20 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-feather="smartphone" class="text-primary w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-3">Kompatibel Semua Perangkat</h3>
+                    <p class="text-secondary">Bekerja dengan sempurna di Android dan iOS termasuk iPhone terbaru.</p>
+                </div>
+                
+                <div class="text-center p-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-20 h-20 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-feather="battery" class="text-primary w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-3">Daya Tahan Baterai Panjang</h3>
+                    <p class="text-secondary">Baterai tahan hingga 6 bulan penggunaan normal dengan pengisian USB.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-heading font-bold text-center mb-12" data-aos="fade-up">Apa Kata Pelanggan Kami</h2>
+            
+            <div class="carousel-container relative">
+                <div class="carousel-track">
+                    <!-- Testimonial 1 -->
+                    <div class="carousel-slide">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="testimonial-card bg-white rounded-xl shadow-md p-6 transition-all duration-300" data-aos="fade-up">
+                                <div class="flex items-center mb-4">
+                                    <img src="https://i.pinimg.com/736x/dd/6c/cd/dd6ccd05d76c3e9c207ec493e9da4511.jpg" alt="saki_asakura" class="w-10 h-10 rounded-full mr-3">
+                                    <div>
+                                        <h4 class="font-heading font-bold">saki_asakura</h4>
+                                        <div class="flex text-yellow-400">
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-secondary mb-4">"<span class="highlight">Praktis banget!</span> Tinggal konek ke HP, langsung bisa dipakai. Nggak ribet sama sekali."</p>
+                                <img src="https://down-id.img.susercontent.com/file/id-11134103-7r98s-lmr4pqcm3o9a99.webp" alt="Testimonial Media" class="w-20 h-20 rounded-lg cursor-pointer lightbox-trigger">
+                            </div>
+                            
+                            <div class="testimonial-card bg-white rounded-xl shadow-md p-6 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                                <div class="flex items-center mb-4">
+                                    <img src="https://i.pinimg.com/736x/bb/9f/71/bb9f7195878c967a36b4968e35b00715.jpg" alt="jessicaang" class="w-10 h-10 rounded-full mr-3">
+                                    <div>
+                                        <h4 class="font-heading font-bold">jessicaang</h4>
+                                        <div class="flex text-yellow-400">
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-secondary mb-4">"<span class="highlight">Sekarang selfie dan group photo</span> jadi lebih mudah. Tinggal klik remote, hasil fotonya lebih natural tanpa perlu buru-buru lari ke kamera."</p>
+                                <img src="https://down-id.img.susercontent.com/file/id-11134103-7rasf-m3zu3chjf0xkc2.webp" alt="Testimonial Media" class="w-20 h-20 rounded-lg cursor-pointer lightbox-trigger">
+                            </div>
+                            
+                            <div class="testimonial-card bg-white rounded-xl shadow-md p-6 transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                                <div class="flex items-center mb-4">
+                                    <img src="https://i.pinimg.com/736x/72/c8/51/72c85108fb6b550cac9f6e812073cd6e.jpg" alt="dickyandrian" class="w-10 h-10 rounded-full mr-3">
+                                    <div>
+                                        <h4 class="font-heading font-bold">dickyandrian</h4>
+                                        <div class="flex text-yellow-400">
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-secondary mb-4">"<span class="highlight">Ringkas, ringan, dan gampang dibawa</span> ke mana-mana. Cocok banget buat traveling, nggak perlu minta tolong orang lain buat motret."</p>
+                                <img src="https://down-id.img.susercontent.com/file/id-11134103-7ra0h-mcd6q74vwd408a.webp" alt="Testimonial Media" class="w-20 h-20 rounded-lg cursor-pointer lightbox-trigger">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 (Duplicate for carousel) -->
+                    <div class="carousel-slide">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="testimonial-card bg-white rounded-xl shadow-md p-6 transition-all duration-300" data-aos="fade-up">
+                                <div class="flex items-center mb-4">
+                                    <img src="https://i.pinimg.com/736x/bb/9f/71/bb9f7195878c967a36b4968e35b00715.jpg" alt="jessicaang" class="w-10 h-10 rounded-full mr-3">
+                                    <div>
+                                        <h4 class="font-heading font-bold">jessicaang</h4>
+                                        <div class="flex text-yellow-400">
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-secondary mb-4">"<span class="highlight">Sekarang selfie dan group photo</span> jadi lebih mudah. Tinggal klik remote, hasil fotonya lebih natural tanpa perlu buru-buru lari ke kamera."</p>
+                                <img src="https://down-id.img.susercontent.com/file/id-11134103-7rasf-m3zu3chjf0xkc2.webp" alt="Testimonial Media" class="w-20 h-20 rounded-lg cursor-pointer lightbox-trigger">
+                            </div>
+                            
+                            <div class="testimonial-card bg-white rounded-xl shadow-md p-6 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                                <div class="flex items-center mb-4">
+                                    <img src="https://i.pinimg.com/736x/72/c8/51/72c85108fb6b550cac9f6e812073cd6e.jpg" alt="dickyandrian" class="w-10 h-10 rounded-full mr-3">
+                                    <div>
+                                        <h4 class="font-heading font-bold">dickyandrian</h4>
+                                        <div class="flex text-yellow-400">
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-secondary mb-4">"<span class="highlight">Ringkas, ringan, dan gampang dibawa</span> ke mana-mana. Cocok banget buat traveling, nggak perlu minta tolong orang lain buat motret."</p>
+                                <img src="https://down-id.img.susercontent.com/file/id-11134103-7ra0h-mcd6q74vwd408a.webp" alt="Testimonial Media" class="w-20 h-20 rounded-lg cursor-pointer lightbox-trigger">
+                            </div>
+                            
+                            <div class="testimonial-card bg-white rounded-xl shadow-md p-6 transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                                <div class="flex items-center mb-4">
+                                    <img src="https://i.pinimg.com/736x/dd/6c/cd/dd6ccd05d76c3e9c207ec493e9da4511.jpg" alt="saki_asakura" class="w-10 h-10 rounded-full mr-3">
+                                    <div>
+                                        <h4 class="font-heading font-bold">saki_asakura</h4>
+                                        <div class="flex text-yellow-400">
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                            <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-secondary mb-4">"<span class="highlight">Praktis banget!</span> Tinggal konek ke HP, langsung bisa dipakai. Nggak ribet sama sekali."</p>
+                                <img src="https://down-id.img.susercontent.com/file/id-11134103-7r98s-lmr4pqcm3o9a99.webp" alt="Testimonial Media" class="w-20 h-20 rounded-lg cursor-pointer lightbox-trigger">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carousel Navigation -->
+                <button id="prevBtn" class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-2 shadow-lg ml-4">
+                    <i data-feather="chevron-left" class="w-6 h-6 text-primary"></i>
+                </button>
+                <button id="nextBtn" class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-2 shadow-lg mr-4">
+                    <i data-feather="chevron-right" class="w-6 h-6 text-primary"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-heading font-bold text-center mb-12" data-aos="fade-up">Form Pemesanan</h2>
+                
+                <div class="glassmorphism rounded-2xl p-8" data-aos="fade-up">
+                    <!-- OrderOnline Embed Code - v8.0.4 -->
+                    <div class="ooef">
+                        <form class="orderonline-embed-form" data-username="nava" data-product-slug="wireless-bluetooth-remote-control" data-product-id="68b7fedfcb7c20cf650e60cd" id="oo-embed-form-wireless-bluetooth-remote-control-7959" data-origin="orderonline">
+                            <div class="ooef-loader">
+                                <style>
+                                    .ooef-loader{visibility: hidden;opacity: 0;position: absolute;left: 0;right: 0;top: 0;bottom: 0;display: flex;justify-content: center;align-items: center;flex-direction: column;animation: ooLoadingIn 10s ease;-webkit-animation: ooLoadingIn 10s ease;animation-fill-mode: forwards;overflow: hidden}
+                                    @keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}
+                                    @-webkit-keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}
+                                    .ooef-loader>div,.ooef-loader>div:after{border-radius: 50%;width: 2.5rem;height: 2.5rem}
+                                    .ooef-loader>div{font-size: 10px;position: relative;text-indent: -9999em;border: .25rem solid #f5f5f5;border-left: .25rem solid #55c4cf;-webkit-transform: translateZ(0);-ms-transform: translateZ(0);transform: translateZ(0);-webkit-animation: ooLoading 1.1s infinite linear;animation: ooLoading 1.1s infinite linear}
+                                    .ooef-loader.error>div{border-left: .25rem solid #ff4500;animation-duration: 5s}
+                                    @-webkit-keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}
+                                    @keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}
+                                </style>
+                                <div aria-live="polite" role="status">
+                                    <div>Loading...</div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <script>
+                        if (typeof xLogError != 'function') {
+                            var xLogError = function (error) {
+                                var req = new XMLHttpRequest();
+                                var payload = JSON.stringify({ url: document.location.href, line: error.line, stack: error.stack });
+                                var params = 'message=' + encodeURIComponent(error.name) + '&payload=' + encodeURIComponent(payload) + '&type=embed&level=error';
+                                req.open('POST', 'https://api.orderonline.id/log', true);
+                                req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+                                req.send(params);
+                            };
+                        }
+                        try {
+                            if (typeof xEmbedScript != 'function') {
+                                var xEmbedScript = function () {
+                                    !function(w, d, e, v, id, t, s) {
+                                        if (d.getElementById(id)) return;
+                                        t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                                        s = d.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+                                    }(window, document, 'script', 'https://cdn.orderonline.id/js/embed-v2-slim.min.js?v=8.0.4', 'oo-embed-js');
+                                };
+                            }
+                            if (typeof xEmbedInit != 'function') {
+                                var xEmbedInit = function (w, n) {
+                                    if (w.ooe) return;
+                                    n = w.ooe = function() { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };
+                                    if (!w._ooe) w._ooe = n; n.push = n;n.loaded = !0;n.version = '8.0.4';n.queue = [];
+                                };
+                            }
+                            xEmbedInit(window);
+                            ooe('setup', 'redirect', 'https://nava.orderonline.id');
+                            ooe('init', '5f119cd08dcbdb2737678706', '68b7fedfcb7c20cf650e60cd', '68b7fedfcb7c20cf650e60ce', 'oo-embed-form-wireless-bluetooth-remote-control-7959', {"mode":"page","action":"Klik untuk pemesanan","title":"Form Pemesanan","triggerPixel":true,"triggerGtm":true});
+                            if (!window.jQuery) {
+                                !function(w, d, e, v, id, t, s) {
+                                    if (d.getElementById(id)) return;
+                                    t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                                    t.addEventListener('load', xEmbedScript);
+                                    s = d.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+                                }(window, document, 'script', 'https://cdn.orderonline.id/js/vendor/jquery.min.js', 'oo-embed-jquery');
+                            } else {
+                                xEmbedScript();
+                            }
+                        } catch (e) {
+                            xLogError(e); throw e;
+                        }
+                    </script>
+                    <!-- End OrderOnline Embed Code -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightboxImage">
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxClose = document.querySelector('.lightbox-close');
+        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
+        
+        lightboxTriggers.forEach(trigger => {
+            trigger.addEventListener('click', function() {
+                const imgSrc = this.src;
+                lightboxImage.src = imgSrc;
+                lightbox.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        lightboxClose.addEventListener('click', function() {
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Testimonial Carousel
+        const carouselTrack = document.querySelector('.carousel-track');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentIndex = 0;
+        const slideCount = document.querySelectorAll('.carousel-slide').length;
+        
+        function updateCarousel() {
+            carouselTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+        
+        nextBtn.addEventListener('click', function() {
+            currentIndex = (currentIndex + 1) % slideCount;
+            updateCarousel();
+        });
+        
+        prevBtn.addEventListener('click', function() {
+            currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+            updateCarousel();
+        });
+        
+        // Auto-scroll carousel
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % slideCount;
+            updateCarousel();
+        }, 5000);
+        
+        // Social Proof Popup
+        const customerNames = ['Vina', 'Dina', 'Kartika', 'Lestari', 'Putri', 'Maya Sari', 'Rani', 'Permata', 'Lestari F'];
+        const customerCities = ['Jakarta', 'Surabaya', 'Bandung', 'Medan', 'Bekasi', 'Tangerang', 'Depok', 'Semarang'];
+        const socialProofPopup = document.getElementById('socialProofPopup');
+        const customerNameElement = document.getElementById('customerName');
+        const customerLocationElement = document.getElementById('customerLocation');
+        const customerTimeElement = document.getElementById('customerTime');
+        const customerAvatarElement = document.getElementById('customerAvatar');
+        
+        function showSocialProof() {
+            const randomName = customerNames[Math.floor(Math.random() * customerNames.length)];
+            const randomCity = customerCities[Math.floor(Math.random() * customerCities.length)];
+            const randomTime = Math.floor(Math.random() * 15) + 1;
+            
+            customerNameElement.textContent = randomName;
+            customerLocationElement.textContent = `dari ${randomCity}`;
+            customerTimeElement.textContent = `${randomTime} menit yang lalu`;
+            
+            // Set avatar initial
+            const initials = randomName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            customerAvatarElement.textContent = initials;
+            
+            socialProofPopup.classList.remove('hidden');
+            socialProofPopup.classList.add('social-proof-popup');
+            
+            setTimeout(() => {
+                socialProofPopup.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Show popup every 10 seconds
+        setInterval(showSocialProof, 10000);
+        
+        // Show initial popup after 3 seconds
+        setTimeout(showSocialProof, 3000);
+        
+        // Order button scroll to form
+        const orderButton = document.getElementById('orderButton');
+        const orderForm = document.querySelector('.ooef');
+        
+        orderButton.addEventListener('click', function() {
+            orderForm.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
